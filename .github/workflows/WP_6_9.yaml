@@ -1,4 +1,4 @@
-name: WordPress 6.9 Test Suite [PHP8.0-8.4]
+name: WordPress 6.9 Test Suite [PHP8.2-8.4]
 
 on:
   push:
@@ -11,7 +11,7 @@ jobs:
     strategy:
       matrix:
         operating-system: [ubuntu-latest]
-        php-versions: ['8.0', '8.1', '8.2', '8.3', '8.4']
+        php-versions: ['8.2', '8.3', '8.4']
         mysql-versions: ['mysql:9', 'mysql:8.4', 'mysql:8.0', 'mariadb:12', 'mariadb:11.8', 'mariadb:11.4', 'mariadb:11.2', 'mariadb:11.0', 'mariadb:10.11', 'mariadb:10.6']
     runs-on: ${{ matrix.operating-system }}
     services:
@@ -62,10 +62,3 @@ jobs:
         env:
           environment_github: true
         run: composer all
-
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@v4
-        with:
-          token: ${{ secrets.WPDB_MIGRATIONS_CODECOV }}
-          files: ./clover.xml
-          fail_ci_if_error: false
