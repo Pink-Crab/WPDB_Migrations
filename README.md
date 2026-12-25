@@ -5,13 +5,12 @@ System for creating database migrations with WordPress
 [![Latest Stable Version](https://poser.pugx.org/pinkcrab/wp-db-migrations/v)](https://packagist.org/packages/pinkcrab/wp-db-migrations) [![Total Downloads](https://poser.pugx.org/pinkcrab/wp-db-migrations/downloads)](https://packagist.org/packages/pinkcrab/wp-db-migrations) [![Latest Unstable Version](https://poser.pugx.org/pinkcrab/wp-db-migrations/v/unstable)](https://packagist.org/packages/pinkcrab/wp-db-migrations) [![License](https://poser.pugx.org/pinkcrab/wp-db-migrations/license)](https://packagist.org/packages/pinkcrab/wp-db-migrations) [![PHP Version Require](https://poser.pugx.org/pinkcrab/wp-db-migrations/require/php)](https://packagist.org/packages/pinkcrab/wp-db-migrations)
 ![GitHub contributors](https://img.shields.io/github/contributors/Pink-Crab/WPDB_Migrations?label=Contributors)
 ![GitHub issues](https://img.shields.io/github/issues-raw/Pink-Crab/WPDB_Migrations)
-[![WordPress 6.6 Test Suite [PHP8.0-8.4]](https://github.com/Pink-Crab/WPDB_Migrations/actions/workflows/WP_6_6.yaml/badge.svg)](https://github.com/Pink-Crab/WPDB_Migrations/actions/workflows/WP_6_6.yaml)
-[![WordPress 6.7 Test Suite [PHP8.0-8.4]](https://github.com/Pink-Crab/WPDB_Migrations/actions/workflows/WP_6_7.yaml/badge.svg)](https://github.com/Pink-Crab/WPDB_Migrations/actions/workflows/WP_6_7.yaml)
-[![WordPress 6.8 Test Suite [PHP8.0-8.4]](https://github.com/Pink-Crab/WPDB_Migrations/actions/workflows/WP_6_8.yaml/badge.svg)](https://github.com/Pink-Crab/WPDB_Migrations/actions/workflows/WP_6_8.yaml)
-[![WordPress 6.9 Test Suite [PHP8.0-8.4]](https://github.com/Pink-Crab/WPDB_Migrations/actions/workflows/WP_6_9.yaml/badge.svg)](https://github.com/Pink-Crab/WPDB_Migrations/actions/workflows/WP_6_9.yaml)
+[![WordPress 6.9 Test Suite [PHP8.2-8.4]](https://github.com/Pink-Crab/WPDB_Migrations/actions/workflows/WP_6_9.yaml/badge.svg)](https://github.com/Pink-Crab/WPDB_Migrations/actions/workflows/WP_6_9.yaml)
+[![WordPress 7.0 Test Suite [PHP8.2-8.4]](https://github.com/Pink-Crab/WPDB_Migrations/actions/workflows/WP_7_0.yaml/badge.svg)](https://github.com/Pink-Crab/WPDB_Migrations/actions/workflows/WP_7_0.yaml)
+[![WordPress 7.1 Test Suite [PHP8.2-8.4]](https://github.com/Pink-Crab/WPDB_Migrations/actions/workflows/WP_7_1.yaml/badge.svg)](https://github.com/Pink-Crab/WPDB_Migrations/actions/workflows/WP_7_1.yaml)
+[![WordPress 7.2 Test Suite [PHP8.2-8.4]](https://github.com/Pink-Crab/WPDB_Migrations/actions/workflows/WP_7_2.yaml/badge.svg)](https://github.com/Pink-Crab/WPDB_Migrations/actions/workflows/WP_7_2.yaml)
 [![codecov](https://codecov.io/gh/Pink-Crab/WPDB_Migrations/branch/master/graph/badge.svg?token=WEZOLOURI1)](https://codecov.io/gh/Pink-Crab/WPDB_Migrations)
 [![Scrutinizer Code Quality](https://scrutinizer-ci.com/g/Pink-Crab/WPDB_Migrations/badges/quality-score.png?b=master)](https://scrutinizer-ci.com/g/Pink-Crab/WPDB_Migrations/?branch=master)
-[![Maintainability](https://api.codeclimate.com/v1/badges/a680395630683fd2f1e4/maintainability)](https://codeclimate.com/github/Pink-Crab/WPDB_Migrations/maintainability)
  
 
 ***********************************************
@@ -23,9 +22,9 @@ Requires PinkCrab Table Builder, Composer and WordPress.
 Uses the [WPDB Table Builder](https://github.com/Pink-Crab/WPDB-Table-Builder) library.
 
 > **TESTED AGAINST**
-> * PHP 8.0, 8.1, 8.2, 8.3 & 8.4
+> * PHP 8.2, 8.3 & 8.4
 > * MySQL 8.0, 8.4, 9 & MariaDB 10.6, 10.11, 11.0, 11.2, 11.4, 11.8, 12
-> * WP6.6, WP6.7, WP6.8 & WP6.9
+> * WP6.9, WP7.0, WP7.1 & WP7.2
 
 ****
 
@@ -145,7 +144,7 @@ $log = new Migration_Log_Manager('custom_option_key');
 
 ## Exceptions
 
-During the process, multiple exceptions can be thrown, these are all ```PinkCrab\DB_Migration\Migration_Exceptions``` 
+During the process, multiple exceptions can be thrown, these are all ```PinkCrab\DB_Migration\Migration_Exception``` 
 
 > All of our exceptions contain the instance of Schema being worked on, this can be accessed via `$exception->get_schema()`. Also WPDB error is set if WPDB error triggered, this can be accessed using `$exception->get_wpdb_error()` (seed_column_doesnt_exist, doesn't use this)
 
@@ -183,6 +182,7 @@ Thanks to the Migration_Log, tables will only be reprocessed if the schema has c
 
 ---
 ## Change log
+* 1.1.1 - Minimum PHP version is now 8.2. Tested against WP 6.9, 7.0, 7.1 & 7.2.
 * 1.1.0 - Updated dev deps, PHP 8.0+, phpstan 2.x, refreshed WP 6.6-6.9 test matrix.
 * 1.0.4 - Updated dependencies and testing pipeline
 * 1.0.3 - Improved exceptions 

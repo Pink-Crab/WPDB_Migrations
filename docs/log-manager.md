@@ -65,7 +65,7 @@ Checks if a schema can be migrated, or if it been migrated already (based on its
 ```php
 $log_manager = new Migration_Log_Manager('acme_migrations');
 
-if($log_manager->can_migration($some_schema)){
+if($log_manager->can_migrate($some_schema)){
     // do it
 }
 ```
